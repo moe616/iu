@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hypocalcemia & Nephrology</title>
+  <style>
+    :root {
+      --bg: #050b18;
+      --card: #0b1430;
+      --card-border: rgba(255,255,255,0.06);
+      --accent: #29d7f0;
+      --text: #f4f7fb;
+      --muted: #b8c3d9;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      --radius: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(16, 58, 120, 0.18), transparent 28%),
+        linear-gradient(180deg, #020611 0%, #071024 55%, #050b18 100%);
+      color: var(--text);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(3, 8, 20, 0.94), rgba(3, 8, 20, 0.76));
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .open-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #03222a;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(41, 215, 240, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(41, 215, 240, 0.34);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .slide {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: linear-gradient(180deg, rgba(10, 20, 48, 0.98), rgba(7, 16, 40, 0.98));
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      min-height: 280px;
+    }
+
+    .slide-image {
+      position: relative;
+      min-height: 280px;
+      background: #0a1020;
+    }
+
+    .slide-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide-content {
+      padding: 26px 26px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .slide-label {
+      display: inline-block;
+      background: var(--accent);
+      color: #042d37;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      min-width: 130px;
+      text-align: left;
+    }
+
+    .slide h2 {
+      margin: 0 0 14px;
+      font-size: 2.35rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .slide p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .slide ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text);
+      line-height: 1.75;
+      font-size: 1.05rem;
+    }
+
+    .slide li + li {
+      margin-top: 2px;
+    }
+
+    .section-spacer {
+      height: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+      padding: 16px 8px 10px;
+    }
+
+    @media (max-width: 900px) {
+      .slide {
+        grid-template-columns: 1fr;
+      }
+
+      .slide-content {
+        padding: 22px 20px 24px;
+      }
+
+      .slide h2 {
+        font-size: 2rem;
+      }
+
+      .topbar-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .open-btn {
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .brand h1 {
+        font-size: 1.45rem;
+      }
+
+      .brand p {
+        font-size: 0.82rem;
+      }
+
+      .slide h2 {
+        font-size: 1.7rem;
+      }
+
+      .slide ul {
+        font-size: 0.98rem;
+      }
+
+      .slide-label {
+        font-size: 0.78rem;
+        padding: 7px 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Hypocalcemia & Nephrology</h1>
+        <p>Comprehensive Review • Clinical Features • CKD Link</p>
+      </div>
+      <a class="open-btn" href="#presentation">Open Presentation</a>
+    </div>
+  </header>
+
+  <main class="container" id="presentation">
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" alt="Doctor using phone">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 1</span>
+        <h2>Hypocalcemia &amp; Nephrology</h2>
+        <ul>
+          <li>Clinical overview of hypocalcemia and its nephrology connection</li>
+          <li>Focus on calcium regulation, CKD effects, diagnosis, and management</li>
+          <li>Presented in website style for easy viewing</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80" alt="Calm hospital-style room">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 2</span>
+        <h2>1. Calcium Physiology</h2>
+        <ul>
+          <li>Normal serum calcium: 8.5–10.5 mg/dL</li>
+          <li>Ionized calcium is the biologically active form</li>
+          <li>About 45% of calcium is bound to albumin</li>
+          <li>Regulated by PTH, vitamin D, kidneys, and bone</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1583912086296-be5d2f903f4b?auto=format&fit=crop&w=1200&q=80" alt="X-ray image">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 3</span>
+        <h2>Calcium Homeostasis Mechanism</h2>
+        <ul>
+          <li>Low calcium stimulates PTH secretion</li>
+          <li>PTH increases renal calcium reabsorption</li>
+          <li>PTH promotes calcium release from bone</li>
+          <li>Kidneys activate vitamin D to improve GI calcium absorption</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=1200&q=80" alt="Hands holding in support">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 4</span>
+        <h2>Definition &amp; Classification</h2>
+        <ul>
+          <li>Mild: 8–8.5 mg/dL</li>
+          <li>Moderate: 7–8 mg/dL</li>
+          <li>Severe: less than 7 mg/dL</li>
+          <li>Correct total calcium if albumin is low</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=1200&q=80" alt="Laboratory">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 5</span>
+        <h2>2. Causes of Hypocalcemia</h2>
+        <ul>
+          <li>Hypoparathyroidism</li>
+          <li>Vitamin D deficiency</li>
+          <li>Chronic kidney disease</li>
+          <li>Acute pancreatitis</li>
+          <li>Massive blood transfusion</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=1200&q=80" alt="Clinical examination">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 6</span>
+        <h2>Clinical Manifestations</h2>
+        <ul>
+          <li>Tetany with Trousseau and Chvostek signs</li>
+          <li>Muscle cramps</li>
+          <li>Seizures</li>
+          <li>Laryngospasm</li>
+          <li>Prolonged QT interval</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=1200&q=80" alt="Operating room team">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 7</span>
+        <h2>ECG Changes</h2>
+        <ul>
+          <li>Prolonged QT interval</li>
+          <li>Delayed ventricular repolarization</li>
+          <li>Risk of torsades de pointes</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1471864190281-a93a3070b6de?auto=format&fit=crop&w=1200&q=80" alt="Medication pills">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 8</span>
+        <h2>3. Hypocalcemia in CKD</h2>
+        <ul>
+          <li>Reduced GFR lowers calcitriol production</li>
+          <li>Phosphate retention increases in CKD</li>
+          <li>Phosphate binds calcium</li>
+          <li>Result: hypocalcemia</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1200&q=80" alt="Stethoscope">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 9</span>
+        <h2>Secondary Hyperparathyroidism</h2>
+        <ul>
+          <li>Hypocalcemia stimulates PTH</li>
+          <li>Persistent elevation in CKD</li>
+          <li>Parathyroid hyperplasia develops</li>
+          <li>Leads to CKD-MBD</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=1200&q=80" alt="Medical vials">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 10</span>
+        <h2>CKD-MBD Complications</h2>
+        <ul>
+          <li>Renal osteodystrophy</li>
+          <li>Bone fractures</li>
+          <li>Vascular calcification</li>
+          <li>Increased cardiovascular mortality</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="Bright clean background image">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 11</span>
+        <h2>4. Diagnosis</h2>
+        <ul>
+          <li>Total and ionized calcium</li>
+          <li>Serum phosphate</li>
+          <li>PTH levels</li>
+          <li>Vitamin D levels</li>
+          <li>Renal function tests</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80" alt="Calcium treatment">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 12</span>
+        <h2>Management</h2>
+        <ul>
+          <li>Acute: IV calcium gluconate</li>
+          <li>Chronic: oral calcium supplements</li>
+          <li>Vitamin D / Calcitriol</li>
+          <li>Phosphate binders in CKD</li>
+          <li>Dialysis optimization</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1579684453423-f84349ef60b0?auto=format&fit=crop&w=1200&q=80" alt="Doctor discussing case">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 13</span>
+        <h2>Clinical Case Integration</h2>
+        <ul>
+          <li>CKD stage 4 patient</li>
+          <li>Low calcium + high phosphate + high PTH</li>
+          <li>Diagnosis: secondary hyperparathyroidism</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=1200&q=80" alt="Medical conclusion slide">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 14</span>
+        <h2>Conclusion</h2>
+        <ul>
+          <li>Hypocalcemia is clinically significant</li>
+          <li>Strongly linked to kidney function</li>
+          <li>Early diagnosis prevents complications</li>
+          <li>Nephrology plays a central role</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-image">
+        <img src="https://images.unsplash.com/photo-1580281657527-47b78e389b2e?auto=format&fit=crop&w=1200&q=80" alt="Stethoscope on table">
+      </div>
+      <div class="slide-content">
+        <span class="slide-label">Slide 15</span>
+        <h2>Presented By</h2>
+        <ul>
+          <li>Mahamad Braydi</li>
+          <li>Yousef Akel</li>
+          <li>Hadi Hmede</li>
+          <li>Moufid Ismail</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="footer">
+      Presentation website version of your hypocalcemia &amp; nephrology topic.
+    </div>
+  </main>
+</body>
+</html>
